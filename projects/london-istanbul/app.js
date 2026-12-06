@@ -66,27 +66,39 @@ let activeStageIndex = null;
 let playbackInterval = null;
 let playbackIndex = 0; // Index in trackPoints
 
-// Map background layers definition
-const MAP_STYLES = {
-  dark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
+// Map background layers definition (factories ensure clean WebGL teardown/re-init when switching styles)
+const OPENFREEMAP_ATTRIBUTION = '&copy; <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+const MAP_STYLE_FACTORIES = {
+  dark: () => L.maplibreGL({
+    style: "https://tiles.openfreemap.org/styles/fiord",
+    pane: "tilePane",
+    attributionControl: false,
+    attribution: OPENFREEMAP_ATTRIBUTION
   }),
-  light: L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OpenStreetMap</a>'
+  light: () => L.maplibreGL({
+    style: "https://tiles.openfreemap.org/styles/positron",
+    pane: "tilePane",
+    attributionControl: false,
+    attribution: OPENFREEMAP_ATTRIBUTION
   }),
-  satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  cycling: () => L.tileLayer("https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", {
+    maxZoom: 20,
+    subdomains: ["a", "b", "c"],
+    attribution: '&copy; <a href="https://www.cyclosm.org">CyclOSM</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }),
+  satellite: () => L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19,
     attribution: '&copy; Esri &mdash; Source: Esri, USDA, USGS Community'
   }),
-  terrain: L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+  terrain: () => L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
     maxZoom: 17,
-    attribution: 'Map data &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
+    attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
   })
 };
 
 let currentTileLayer = null;
+let currentStyleName = "dark";
 
 // --- Initialize App ---
 document.addEventListener("DOMContentLoaded", () => {
@@ -108,15 +120,16 @@ function initMap() {
     position: 'bottomright'
   }).addTo(map);
 
-  // Set default tile layer (Dark Mode)
-  currentTileLayer = MAP_STYLES.dark;
-  currentTileLayer.addTo(map);
-  
-  // Custom attribution in clean format
+  // Custom attribution in clean format (added before tile layer so attributions register cleanly)
   L.control.attribution({
     position: 'bottomright',
     prefix: false
   }).addTo(map);
+
+  // Set default tile layer (Dark Mode)
+  currentStyleName = "dark";
+  currentTileLayer = MAP_STYLE_FACTORIES[currentStyleName]();
+  currentTileLayer.addTo(map);
 
   // Clear selection when clicking map background
   map.on("click", () => {
@@ -136,10 +149,13 @@ function setupMapStyleSelector() {
     btn.addEventListener("click", (e) => {
       e.stopPropagation(); // Prevent map click listener from firing
       const styleName = btn.getAttribute("data-style");
-      if (MAP_STYLES[styleName]) {
-        // Switch layer
-        map.removeLayer(currentTileLayer);
-        currentTileLayer = MAP_STYLES[styleName];
+      if (MAP_STYLE_FACTORIES[styleName] && styleName !== currentStyleName) {
+        // Switch layer cleanly
+        if (currentTileLayer) {
+          map.removeLayer(currentTileLayer);
+        }
+        currentStyleName = styleName;
+        currentTileLayer = MAP_STYLE_FACTORIES[styleName]();
         currentTileLayer.addTo(map);
 
         // Update active button state

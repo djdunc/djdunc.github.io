@@ -54,6 +54,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
+  <!-- MapLibre GL CSS for OpenFreeMap vector basemaps -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+
   <!-- FontAwesome for premium UI icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -183,6 +186,9 @@
         <button class="style-btn" data-style="light" title="Light Map">
           <i class="fa-solid fa-sun"></i>
         </button>
+        <button class="style-btn" data-style="cycling" title="Cycling Map (CyclOSM)">
+          <i class="fa-solid fa-bicycle"></i>
+        </button>
         <button class="style-btn" data-style="satellite" title="Satellite Map">
           <i class="fa-solid fa-earth-americas"></i>
         </button>
@@ -219,6 +225,10 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- MapLibre GL JS & Leaflet plugin for OpenFreeMap vector tiles -->
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 
   <script src="app.js"></script>
 </body>
