@@ -38,9 +38,15 @@ _Notes: more or less ordered in preference - but finding that gets harder and ha
 
 Ones to try next:
 - HIGHLAND PARK 12 YEAR OLD
-- ARDNAMURCHAN AD SINGLE MALT HIGHLAND WHISKY
 - TORABHAIG
 - ARDNAHOE - https://ardnahoedistillery.com/pages/online-shop - new indie
+- Ardnamurchan AD/ Sherry Cask Release (50% ABV): Sherry Cask Release rather than the standard AD/. Like Raasay Dùn Cana, it vats peated and unpeated spirit matured in Oloroso and Pedro Ximénez casks. Expect crashing sea spray, bonfire smoke, and sticky dark fruit.
+- Ledaig Sinclair Series Rioja Cask Finish (46.3% ABV): If Ledaig Triple Wood hit the mark, this core-range sibling trades the port/wine blend for Spanish Rioja casks. It delivers Tobermory’s signature salty, peppery coastal smoke wrapped in red berries, Turkish delight, and cocoa—and is great value.
+- Caol Ila Distillers Edition (43% ABV): Similar in structure to Lagavulin 16 and Talisker Port Ruighe, this takes classic maritime Islay peat and finishes it in sweet Moscatel wine casks. It is slightly brighter and more citrus-and-peach forward than Lagavulin 16, while keeping the oily, briny campfire backbone.
+- Talisker Distillers Edition (45.8% ABV): A direct step up from Port Ruighe. Instead of ruby port pipes, this is finished in Amoroso sherry casks, trading red-berry sweetness for darker dried figs, toasted oak, and Talisker’s trademark sea-salt and black-pepper kick.
+- Kilkerran 12 Year Old (46% ABV): Campbeltown is noticeably absent from your list, and Kilkerran bridges the gap between Port Charlotte’s malty, mineral-rich barley character and light coastal peat. Matured in 70% bourbon and 30% sherry casks, it brings orchard fruit, sea salt, chalky minerality, and an earthy, ashy smoke. (Springbank 10 is the classic alternative if you spot a bottle at a fair price.)
+- Nikka Yoichi Single Malt (45% ABV): If The Hakushu appealed to you for its restraint and Japanese sense of place, Yoichi is its coastal, peated counterpart from Hokkaido. Coal-fired stills give it a gentle, savoury smoke layered with baked apples, malted biscuits, and mild sea breeze rather than heavy Islay medicine.
+
 
 ----
 
